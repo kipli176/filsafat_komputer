@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Philosophy Quest · Filsafat Ilmu Komputer</title>
+<title>Philosophy Quest v3.0 · Filsafat Ilmu Komputer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
@@ -56,6 +56,7 @@ dialog{width:min(560px,94vw);background:var(--pp);color:var(--ink);border:2px so
 #gb:fullscreen,#sp:fullscreen{overflow:auto;background:var(--bg);padding:4vw;font-size:clamp(20px,2.6vw,32px)}#sp:fullscreen #sl{max-width:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.nav,.btn,dialog{display:none!important}.panel{box-shadow:none}}
+@media(max-width:600px){.top{position:static;padding:10px}.tabs{width:100%;gap:4px}.tab{min-height:44px;padding:6px 10px}.panel{padding:15px}.btn{padding:8px 12px}.nav{flex-wrap:wrap}textarea{width:100%}}
 </style>
 </head>
 <body>
@@ -65,7 +66,7 @@ dialog{width:min(560px,94vw);background:var(--pp);color:var(--ink);border:2px so
     <button class="tab" data-a="tab" data-v="map">Peta</button>
     <button class="tab" data-a="tab" data-v="learn">Materi</button>
     <button class="tab" data-a="tab" data-v="practice">Latihan</button>
-    <button class="tab" data-a="tab" data-v="project">Proyek</button>
+    <button class="tab" data-a="tab" data-v="project">Proyek</button><button class="tab" data-a="tab" data-v="about">Panduan</button>
   </nav>
   <span class="chip" id="xp">0 XP</span>
   <button class="btn" id="sync" data-a="set" aria-label="Pengaturan dan sinkronisasi">Pengaturan</button>
@@ -165,7 +166,7 @@ let V='map',CI=0,CQ=null,K=0,seen=false,timer;
 
 function status(t){$('#stt').textContent=t}
 function chrome(){
-  $('#xp').textContent=xp()+' XP';
+  $('#xp').textContent=xp()+' XP · partisipasi';
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',(b.dataset.v===V||(V==='exam'&&b.dataset.v==='practice')||(V==='mod'&&b.dataset.v==='learn'))?'page':'false'));
   document.body.classList.toggle('dark',!!S.dark);document.body.style.fontSize=S.font+'px';
 }
@@ -197,12 +198,12 @@ async function pull(){
 
 const fmt=l=>esc(l).replace(/^([A-Z][A-Z\/ ]{2,}[A-Z])(\s*[:→—])/,'<b>$1</b>$2');
 function go(v,i){V=v;if(v==='mod'){CI=i;CQ=Q.find(q=>q[0]===M[i].n);K=0}if(v==='exam')CI=i;render();scrollTo(0,0)}
-function render(){chrome();({map:vMap,learn:vLearn,practice:vPractice,project:vProject,mod:vMod,exam:vExam})[V]()}
+function render(){chrome();({map:vMap,learn:vLearn,practice:vPractice,project:vProject,mod:vMod,exam:vExam,about:about})[V]()}
 
 function vMap(){
   const nx=Q.findIndex(q=>!S.qdone.includes(q[0])),cur=nx<0?13:nx,n=S.qdone.length,D='M70 470 C170 470 200 370 320 380 S460 480 580 440 S760 380 700 290 S470 300 380 220 S330 90 500 90 S760 90 830 150 S940 120 930 60';
   $('#main').innerHTML=`<div class="intro"><div><h1>Berpikir seperti engineer, mulai dari bertanya.</h1><p>14 modul dalam satu alur: bertanya, membuktikan, memahami dasar, lalu merancang. Jawab dulu dengan kata-katamu sendiri.</p></div>
-  <div class="panel stat"><b>${n} dari 14 misi selesai${S.name?' · '+esc(S.name):''}</b><div class="meter"><i style="width:${n/14*100}%"></i></div><p class="mut">${xp()} XP</p><button class="btn y" data-a="mod" data-i="${cur}">${n===14?'Buka misi terakhir':n?'Lanjutkan misi '+(cur+1):'Mulai petualangan'}</button></div></div>
+  <div class="panel stat"><b>${n} dari 14 misi selesai${S.name?' · '+esc(S.name):''}</b><div class="meter"><i style="width:${n/14*100}%"></i></div><p class="mut">${xp()} XP partisipasi · ${S.done.length}/14 modul ditandai selesai · ${M.filter(m=>S.scores[m.n]===true).length}/14 cek cepat tepat</p><div class="row"><button class="btn" data-a="mod" data-i="${S.last}">Buka materi terakhir</button><button class="btn" data-a="tab" data-v="learn">Daftar materi</button></div><button class="btn y" data-a="mod" data-i="${cur}">${n===14?'Buka misi terakhir':n?'Lanjutkan misi '+(cur+1):'Mulai petualangan'}</button></div></div>
   <svg id="map" viewBox="0 0 1000 540" role="group" aria-label="Peta 14 misi">
    <path d="M0 400 Q200 300 420 380 T1000 330 V540 H0Z" fill="var(--hill)"/><path d="M0 485 Q300 400 600 470 T1000 440 V540 H0Z" fill="var(--hill2)"/>
    <ellipse cx="860" cy="445" rx="95" ry="30" fill="var(--sky)" stroke="var(--ln)" stroke-width="3"/>
@@ -232,12 +233,18 @@ function filt(){
   $('#res').innerHTML=[0,1].map(p=>`<h3>${p?'Bagian 2 · Analisis dan rancangan':'Bagian 1 · Dasar filsafat'}</h3><div class="tiles">${M.map((m,i)=>(m.n>=9)!==!!p||!JSON.stringify(m).toLowerCase().includes(q)?'':(c++,`<button class="tile" data-a="mod" data-i="${i}"><small>${S.mode==='fast'?'KBM '+KB[m.n]+' · ':''}Pertemuan ${m.n}${S.done.includes(m.n)?' · selesai ✓':''}</small><b>${esc(m.title)}</b></button>`)).join('')}</div>`).join('')+(c?'':'<p>Tidak ada materi yang cocok. Coba kata kunci lain.</p>');
 }
 
+const JOURNEY={"1": ["Pompa kebun menyala sesuai jadwal, tetapi tanaman layu.", "Pertanyaan mana memeriksa dasar keputusan sistem?", "Apakah jadwal tetap benar-benar mewakili kebutuhan tanaman?", "Bagaimana memasang kabel pompa?", "Berapa panjang kabel?", "Pertanyaan filosofis memeriksa asumsi di balik jadwal.", "Tuliskan satu pertanyaan teknis dan satu filosofis."], "2": ["Tanaman layu meskipun pompa menyala.", "Langkah awal untuk menguji dugaan tanah kering?", "Ukur kelembapan dan catat kondisi tanaman.", "Ganti pompa tanpa pemeriksaan.", "Percaya dugaan tetangga saja.", "Pengamatan menghasilkan bukti untuk menguji dugaan.", "Susun hipotesis dan cara mengujinya."], "3": ["Sensor menghasilkan angka kelembapan; program mengolah angka.", "Manakah objek abstrak?", "Algoritma penentuan waktu menyiram.", "Sensor tanah.", "Pompa air.", "Algoritma adalah prosedur abstrak; sensor dan pompa benda fisik.", "Bedakan data mentah, informasi, dan perangkat."], "4": ["Dua sensor tanah memberi angka berbeda.", "Bagaimana menilai hasilnya?", "Bandingkan dengan alat acuan terkalibrasi.", "Pilih sensor termahal.", "Selalu ambil rata-rata.", "Bukti pembanding diperlukan sebelum mempercayai pengukuran.", "Jelaskan kondisi pengujian yang adil."], "5": ["Air terbatas dan kebun digunakan bersama.", "Kebijakan mana paling bertanggung jawab?", "Batasi pemakaian air dan sediakan kendali manual.", "Siram terus agar tanaman selalu basah.", "Abaikan pengguna lain.", "Manfaat, dampak dan tanggung jawab harus dipertimbangkan.", "Siapa yang diuntungkan dan siapa yang menanggung risiko?"], "6": ["Tim ingin mengetahui pengaruh kelembapan terhadap tanaman sekaligus membuat penyiram.", "Manakah kegiatan engineering?", "Merancang penyiram sesuai kebutuhan dan batas biaya.", "Meneliti hubungan kelembapan dengan pertumbuhan saja.", "Menyatakan dugaan tanpa bukti.", "Engineering merancang solusi; science mencari penjelasan.", "Bedakan pertanyaan penelitian dan tujuan rancangan."], "7": ["Pompa harus menyala ketika tanah kering dan sensor valid.", "Urutan keputusan yang tepat?", "Baca sensor, validasi, bandingkan ambang, kendalikan pompa.", "Nyalakan pompa, baru baca sensor.", "Abaikan validitas sensor.", "Algoritma menyusun langkah dan kondisi keputusan.", "Tulis algoritma ketika sensor gagal."], "9": ["Program meminta pompa menyala tetapi pompa tidak bergerak.", "Apa pemeriksaan yang tepat?", "Periksa keluaran program, pengendali dan suplai pompa.", "Langsung menyalahkan program.", "Langsung mengganti sensor.", "Fungsi sistem bergantung pada integrasi fisik dan program.", "Gambarkan aliran input, proses, output."], "10": ["Petani sering lupa menyiram ketika bekerja di luar kebun.", "Manakah kebutuhan, bukan pilihan teknologi?", "Tanaman mendapat air saat dibutuhkan.", "Harus memakai merek sensor tertentu.", "Harus memakai aplikasi tertentu.", "Kebutuhan menjelaskan hasil yang diperlukan, bukan langsung memilih alat.", "Tulis dua kebutuhan fungsional dan satu nonfungsional."], "11": ["Tim membuat model sederhana penyiraman.", "Data mana relevan untuk model awal?", "Kelembapan, ambang, status pompa.", "Warna pakaian petani.", "Nama semua tetangga.", "Abstraksi memilih unsur relevan dengan tujuan model.", "Sebutkan satu faktor yang sengaja diabaikan dan risikonya."], "12": ["Pilihan A memberi notifikasi; B mengaktifkan pompa otomatis.", "Apa yang perlu ditambahkan pada B?", "Pengendali pompa dan mekanisme aman saat sensor gagal.", "Notifikasi saja tanpa pengendali.", "Menghapus seluruh sensor.", "Otomatisasi memerlukan integrasi aktuator dan penanganan kegagalan.", "Jelaskan hubungan hardware dan software pada A dan B."], "13": ["A murah tetapi membutuhkan petani; B mahal tetapi otomatis.", "Bagaimana memilih?", "Bandingkan kebutuhan, biaya, risiko dan keandalan.", "Selalu pilih yang mahal.", "Selalu pilih yang otomatis.", "Pilihan bergantung pada kriteria dan trade-off.", "Nyatakan pilihan jika petani sering tidak berada di kebun."], "14": ["Tim akan menyusun rancangan final kebun.", "Apa yang harus menyertai rancangan?", "Model, kebutuhan, alternatif, alasan dan rencana uji.", "Gambar pompa saja.", "Daftar harga saja.", "Rancangan terintegrasi harus dapat dipertanggungjawabkan.", "Ringkas rancangan dengan tiga perspektif filsafat."], "15": ["Penguji menemukan pompa terus menyala ketika sensor rusak.", "Bagaimana menanggapi masukan?", "Revisi kondisi gagal dan uji kembali.", "Abaikan karena presentasi sudah selesai.", "Hapus hasil uji.", "Evaluasi dan revisi memperkuat rancangan berdasarkan bukti.", "Catat masukan, perubahan, dan bukti pengujian ulang."]};
+
+function journey(m){const r=JOURNEY[m.n],order=[0,1,2].sort((a,b)=>((a+m.n)%3)-((b+m.n)%3));return `<section class="panel"><p class="mut">Proyek berkelanjutan · Kebun Pintar · tahap ${CI+1}/14 (kasus fiktif)</p><h3>Mulai dari masalah</h3><p>${esc(r[0])}</p><h4>${esc(r[1])}</h4>${order.map(j=>`<button class="opt" data-a="journey" data-j="${j}">${esc(r[2+j])}</button>`).join('')}<p id="jf" aria-live="polite">${S.notes['jok'+m.n]?'Tantangan pernah dijawab tepat.':''}</p><details><summary>Catatan proyek kebun</summary><p>${esc(r[6])}</p><textarea data-note="j${m.n}" aria-label="Catatan proyek kebun">${esc(S.notes['j'+m.n])}</textarea>${CI?`<p class="mut">Catatan tahap sebelumnya: ${esc(S.notes['j'+M[CI-1].n]||'Belum diisi')}</p>`:''}</details></section>`}
+function about(){ $('#main').innerHTML=`<h2>Tentang Philosophy Quest v3.0</h2><div class="panel"><h3>Panduan belajar</h3><p>Pilih Materi untuk daftar sederhana atau Peta untuk petualangan. Mulai dari masalah, baca materi, coba aktivitas, lalu tulis refleksi. XP adalah penghargaan partisipasi, bukan nilai kuliah. Cek pemahaman hanya indikator latihan, bukan pengukuran CPMK resmi.</p><p>Untuk dosen: gunakan kasus pembuka untuk diskusi, tampilkan slide, lakukan simulasi bersama, lalu minta mahasiswa menjelaskan alasan. Proyek dan esai dinilai oleh dosen.</p><p>Basis materi: RPS Filsafat Ilmu Komputer TKM104 UNISINA dan materi pertemuan 1–15. Kasus Kebun Pintar merupakan pengayaan fiktif.</p><h3>Pustaka sesuai RPS</h3><p>Suriasumantri, J. S. (2017). Filsafat Ilmu: Sebuah Pengantar Populer. Jakarta: Pustaka Sinar Harapan.</p><p>Rapaport, W. J. (2023). Philosophy of Computer Science: An Introduction to the Issues and the Literature. Wiley-Blackwell.</p><p>Angius, N., Primiero, G., & Turner, R. The Philosophy of Computer Science. Stanford Encyclopedia of Philosophy.</p><p>Versi kelas. Identitas pengembang dan lisensi distribusi belum ditetapkan. Sinkronisasi bawaan v2 belum diuji.</p></div>` }
+
 function vMod(){
   const m=M[CI],q=CQ,i=CI,sh=[m.quiz[1],m.quiz[2]].sort(()=>Math.random()-.5),T=X.t[m.n],LB=X.lab[m.n],lab=!!LB;
   S.last=i;save();
   $('#main').innerHTML=`<button class="btn" data-a="tab" data-v="learn">Daftar materi</button>
   <p class="mut" style="margin-top:16px">Pertemuan ${m.n} · modul ${i+1} dari 14 · ${m.n<8?'Sub-CPMK0311':'Sub-CPMK0421'}</p><h2>${esc(m.title)}</h2>
   <div class="thread" aria-hidden="true">${CH.map((c,j)=>`<i class="${j<i?'p':j===i?'n':''}"></i>`).join('')}</div><p class="mut">Benang merah: ${i?'setelah <b>'+CH[i-1]+'</b>, ':''}sekarang <b>${CH[i]}</b>${i<13?', lalu <b>'+CH[i+1]+'</b>':''}.</p>
+  ${journey(m)}
   <div class="panel" id="sp"><div class="dots" id="dots"></div><div id="sl" aria-live="polite"></div><div class="nav"><button class="btn" id="pv" data-a="slide" data-d="-1">Sebelumnya</button><span class="mut" id="cnt"></span><button class="btn" data-a="fs" data-t="sp">Layar penuh</button><button class="btn y" id="nx" data-a="slide" data-d="1">Berikutnya</button></div></div>
   ${m.n===7?'<details><summary>Pengayaan RPS: komputabilitas dan batas komputasi</summary><p>Komputabilitas menanyakan apakah suatu persoalan dapat diselesaikan oleh algoritma. Tidak semua persoalan memiliki algoritma yang selalu memberi jawaban benar dan berhenti. Ini berbeda dari keterbatasan waktu, memori, atau perangkat. Contoh: program yang menentukan apakah setiap program lain akan berhenti tidak dapat dibuat untuk semua kemungkinan masukan.</p></details>':''}
   <div class="panel" id="gb"><div class="nav"><h3>Gambaran besar</h3><button class="btn" data-a="fs" data-t="gb">Layar penuh</button></div>${dgm(X.d[m.n])}</div>
@@ -248,10 +255,10 @@ function vMod(){
   <div class="panel"><div class="scene">${q[1]}</div><h3>Misi ${Q.indexOf(q)+1}: ${esc(q[2])}</h3><p>${esc(q[3])}</p><h4>${esc(q[4])}</h4><div id="opts">${q[5].map((a,j)=>`<button class="opt" data-a="opt" data-j="${j}">${esc(a)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div>${S.qdone.includes(q[0])?'<p class="mut">Misi ini sudah kamu selesaikan. Boleh dicoba lagi.</p>':''}</div>
   <div class="panel"><h3>Cek cepat</h3><p>${esc(m.quiz[0])}</p>${sh.map(o=>`<button class="opt" data-a="quiz" data-ok="${o===m.quiz[1]?1:0}">${esc(o)}</button>`).join('')}<p id="qf" aria-live="polite"></p></div>
   <div class="panel"><h3>Refleksi</h3><p>Hubungkan konsep hari ini dengan pengalamanmu. Apa yang perlu dibuktikan atau diperbaiki?</p><textarea data-note="${m.n}" aria-label="Refleksi">${esc(S.notes[m.n])}</textarea>
-  <div class="row"><button class="btn y" id="dn" data-a="done" ${S.done.includes(m.n)?'disabled':''}>${S.done.includes(m.n)?'Modul selesai ✓':'Tandai modul selesai'}</button>${i>0?`<button class="btn" data-a="mod" data-i="${i-1}">Modul sebelumnya</button>`:''}${i<13?`<button class="btn" data-a="mod" data-i="${i+1}">Modul berikutnya</button>`:'<button class="btn" data-a="tab" data-v="project">Ke proyek CBL</button>'}</div>
+  <div class="row"><button class="btn y" id="dn" data-a="done" ${S.done.includes(m.n)?'disabled':''}>${S.done.includes(m.n)?'Modul selesai ✓':'Tandai sudah dipelajari'}</button>${i>0?`<button class="btn" data-a="mod" data-i="${i-1}">Modul sebelumnya</button>`:''}${i<13?`<button class="btn" data-a="mod" data-i="${i+1}">Modul berikutnya</button>`:'<button class="btn" data-a="tab" data-v="project">Ke proyek CBL</button>'}</div>
   <p class="mut">${i<13?'Selanjutnya: '+esc(M[i+1].title):'Selanjutnya: selesaikan proyek dan latihan UAS.'}</p></div>
   ${m.n===7||m.n===15?`<button class="btn" data-a="exam" data-f="${m.n===15?1:0}">Latihan ${m.n===7?'UTS':'UAS'}</button>`:''}`;
-  slide(0);if(lab)calc();
+  K=Math.max(0,Math.min(m.slides.length-1,Number(S.notes["slide"+m.n])||0));slide(0);if(lab)calc();
 }
 function dgm(D){return D.map(d=>`<div class="dg"><h4>${esc(d.t)}</h4>${d.s?`<div class="fl">${d.s.map((x,i)=>`${i?'<span class="ar" aria-hidden="true"></span>':''}<div class="st"><b>${esc(x[0])}</b>${x[1]?`<small>${esc(x[1])}</small>`:''}</div>`).join('')}</div>${d.l?`<p class="lp">↺ ${esc(d.l)}</p>`:''}`:`<div class="cc">${d.c.map(c=>`<div class="co"><b>${esc(c[0])}</b><ul>${c[1].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`}${d.n?`<p class="mut">${esc(d.n)}</p>`:''}</div>`).join('')}
 function lines(body){
@@ -268,7 +275,7 @@ function slide(d){
   const m=M[CI],n=m.slides.length;K=Math.max(0,Math.min(n-1,K+d));const s=m.slides[K];
   $('#sl').innerHTML=`<h3>${esc(s.title)}</h3>${lines(s.body)}`;
   $('#dots').innerHTML=m.slides.map((_,j)=>`<i class="${j<=K?'on':''}"></i>`).join('');
-  $('#cnt').textContent=`${K+1} / ${n}`;$('#pv').disabled=!K;$('#nx').disabled=K===n-1;
+  S.notes['slide'+m.n]=K;save();$('#cnt').textContent=`${K+1} / ${n}`;$('#pv').disabled=!K;$('#nx').disabled=K===n-1;
   if(d)an(()=>gsap.from('#sl .ln',{y:12,opacity:0,stagger:.06,duration:.35,clearProps:'all'}));
 }
 function calc(){
@@ -298,7 +305,7 @@ function cls(b){
   if(ok)an(()=>gsap.from(r,{scale:.98,duration:.3}));
 }
 function quiz(b){
-  const ok=b.dataset.ok==='1',m=M[CI];S.scores[m.n]=ok;save();b.classList.add(ok?'ok':'no');
+  const ok=b.dataset.ok==='1',m=M[CI];S.scores[m.n]=S.scores[m.n]===true||ok;save();b.classList.add(ok?'ok':'no');
   $('#qf').innerHTML=(ok?'<b>Tepat.</b> ':'<b>Belum tepat.</b> ')+esc(m.quiz[3]);
 }
 
@@ -307,7 +314,7 @@ function vPractice(){
 }
 function vExam(){
   const f=!!CI;
-  $('#main').innerHTML=`<button class="btn" data-a="tab" data-v="practice">Pilihan latihan</button><h2 style="margin-top:16px">Latihan esai ${f?'UAS':'UTS'}</h2><p>Jawaban tidak dinilai otomatis.</p>${M.filter(m=>f?m.n>=9:m.n<=7).map(m=>`<div class="panel"><h3>${esc(m.quiz[0])}</h3><p>Jelaskan alasan, contoh lain, dan keterbatasan jawabanmu.</p><textarea data-note="e${m.n}" aria-label="Jawaban">${esc(S.notes['e'+m.n])}</textarea><details><summary>Petunjuk evaluasi diri</summary><p>${esc(m.quiz[1])}. ${esc(m.quiz[3])}</p></details></div>`).join('')}`;
+  $('#main').innerHTML=`<button class="btn" data-a="tab" data-v="practice">Pilihan latihan</button><h2 style="margin-top:16px">Latihan esai ${f?'UAS':'UTS'}</h2><p>Jawaban tidak dinilai otomatis.</p>${M.filter(m=>f?m.n>=9:m.n<=7).map(m=>`<div class="panel"><h3>${esc(JOURNEY[m.n][0])}</h3><p>${esc(JOURNEY[m.n][6])} Jelaskan alasan dan keterbatasan jawabanmu.</p><textarea data-note="e${m.n}" aria-label="Jawaban">${esc(S.notes['e'+m.n])}</textarea><details><summary>Petunjuk evaluasi diri</summary><p>${esc(JOURNEY[m.n][5])} Periksa apakah jawaban memuat alasan, bukti atau contoh yang relevan.</p></details></div>`).join('')}`;
 }
 function vProject(){
   const F=['Masalah dan pengguna','Tujuan dan kebutuhan fungsional/nonfungsional','Data, asumsi dan bukti','Model input–process–output','Fungsi hardware dan software','Alternatif A: bantuan manusia','Alternatif B: otomatisasi','Kriteria, trade-off dan pilihan','Ontologi, epistemologi, aksiologi','Rencana pengujian','Masukan, perbaikan dan sumber'];
@@ -316,6 +323,7 @@ function vProject(){
 }
 
 const A={
+  journey(b){const m=M[CI],r=JOURNEY[m.n],ok=+b.dataset.j===0; b.classList.add(ok?"ok":"no"); $("#jf").textContent=(ok?"Tepat. ":"Coba lagi. ")+r[5];if(ok){S.notes["jok"+m.n]="1";save();chrome()}},
   tab:b=>go(b.dataset.v),fs:b=>{document.fullscreenElement?document.exitFullscreen():$('#'+b.dataset.t).requestFullscreen?.()},mod:b=>go('mod',+b.dataset.i),exam:b=>go('exam',+b.dataset.f),slide:b=>slide(+b.dataset.d),opt:b=>opt(+b.dataset.j),quiz,cls,print:()=>print(),
   done(){const n=M[CI].n;if(!S.done.includes(n))S.done.push(n);save();chrome();boom();const b=$('#dn');b.textContent='Modul selesai ✓';b.disabled=true},
   set(){$('#f-name').value=S.name;$('#f-nim').value=S.nim;$('#dlg').showModal()},
