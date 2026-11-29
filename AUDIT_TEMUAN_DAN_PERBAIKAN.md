@@ -6,7 +6,17 @@ Tanggal audit: 29 November 2026
 
 Audit mencakup 14 modul yang tersedia (pertemuan 1–7 dan 9–15), 189 slide, peta, materi, laboratorium, misi, cek pemahaman, latihan UTS/UAS, Studio CBL, penyimpanan lokal, ekspor/impor, serta tampilan responsif.
 
-RPS revisi dan berkas PPT asli tidak tersedia di workspace. Karena itu audit akademik dibatasi pada materi yang telah tertanam dalam V3.3; tidak ada klaim baru yang ditambahkan di luar sumber tersebut. Kasus utama diverifikasi mengikuti pemetaan ATM, Wi-Fi, absensi, lampu otomatis, Kebun Pintar, dan proyek CBL.
+RPS resmi tersedia sebagai `REVISI RPS GASAL 2026-2027 TEKNIK KOMPUTER (1).docx`. Tidak ada berkas PPT mandiri di workspace; sesuai konfirmasi pengguna, materi slide yang tertanam pada aplikasi dipakai sebagai baseline PPT. Tidak ada materi yang dikarang di luar kedua sumber tersebut. Kasus utama diverifikasi mengikuti pemetaan ATM, Wi-Fi, absensi, lampu otomatis, Kebun Pintar, dan proyek CBL.
+
+## Finalisasi akademik 14 modul
+
+| ID | Pertemuan | Temuan | Dampak | Perbaikan | Hasil uji |
+|---|---:|---|---|---|---|
+| AKD-01 | 6 | Laboratorium ambang lampu mengulang mekanisme pertemuan 7 dan belum membedakan ilmu sebagai science dan engineering | Kompetensi pertemuan 6 tidak terukur secara khas | Mengganti simulasi dengan perbandingan tujuan, proses, bukti, dan keluaran science/engineering | Mode science menampilkan siklus hipotesis-bukti; mode engineering menghasilkan ON pada 39 dan OFF pada batas 40 — lulus |
+| AKD-02 | 7 | Laboratorium ambang belum melatih relasi algoritma, program, software, dan hardware | Mahasiswa tidak menguji ketergantungan urutan komputasi | Mengganti kontrol dengan empat blok algoritma yang harus disusun sekali dan berurutan | Urutan benar diterima; urutan awal, duplikat, dan hasil reset ditolak — lulus |
+| AKD-03 | 10 | Dua checkbox belum merepresentasikan penggalian masalah dan kebutuhan pengguna | Solusi teknologi dapat dipilih sebelum kebutuhan dipahami | Menambahkan wawancara virtual serta klasifikasi masalah, kebutuhan fungsional, dan pilihan solusi | Klasifikasi tepat diterima; klasifikasi kebutuhan sebagai solusi ditolak — lulus |
+| AKD-04 | 13 | Hasil berbasis anggaran saja belum menjadi matriks keputusan multikriteria | Trade-off alternatif tidak transparan | Menambahkan matriks biaya, keandalan, ketersediaan petugas, dan kemampuan perawatan | Parameter rendah mendukung A (92:41); kondisi kompleks mendukung B (59:100); rekomendasi dinyatakan tidak mutlak — lulus |
+| AKD-05 | 15 | Dua checkbox belum menguji evaluasi bukti dan tindak lanjut presentasi | Masukan dapat dianggap selesai tanpa revisi dan pengujian ulang | Menambahkan siklus pertanyaan, bukti, keterlacakan, revisi, dan uji ulang | Status siap hanya muncul saat bukti, keterlacakan, revisi, dan uji ulang lengkap; gagal/reset kembali belum lengkap — lulus |
 
 ## Temuan dan tindakan
 
@@ -40,6 +50,6 @@ RPS revisi dan berkas PPT asli tidak tersedia di workspace. Karena itu audit aka
 
 ## Keterbatasan
 
-- Verifikasi kesesuaian kata demi kata terhadap RPS revisi dan seluruh PPT tidak dapat dilakukan karena berkas sumber tidak tersedia.
+- Kesesuaian dengan RPS telah diverifikasi dari DOCX resmi. Verifikasi terhadap PPT eksternal terpisah tidak dapat dilakukan karena berkas tersebut tidak ada; baseline PPT terbatas pada slide yang tertanam di HTML sebagaimana dikonfirmasi pengguna.
 - Integrasi produksi Google Apps Script diuji dengan identitas sintetis `TEST-PQ-V4-20261129-1245`. Baris uji sengaja diberi nama `AUTOMATED TEST - HAPUS JIKA PERLU` agar mudah dikenali.
 - Pengujian visual dilakukan pada screenshot hasil render, bukan pada perangkat fisik mahasiswa.

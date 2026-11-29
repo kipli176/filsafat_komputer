@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.0.2 — 29 November 2026
+
+- Memvalidasi 14 modul terhadap `REVISI RPS GASAL 2026-2027 TEKNIK KOMPUTER (1).docx` dan materi slide yang tertanam di aplikasi.
+- Menyesuaikan laboratorium pertemuan 6 agar membedakan kegiatan science dan engineering.
+- Mengubah laboratorium pertemuan 7 menjadi penyusunan serta validasi urutan algoritma.
+- Mengubah laboratorium pertemuan 10 menjadi wawancara virtual dan klasifikasi masalah, kebutuhan, serta solusi.
+- Mengubah laboratorium pertemuan 13 menjadi matriks evaluasi alternatif berbasis empat kriteria.
+- Mengubah laboratorium pertemuan 15 menjadi siklus presentasi, bukti, evaluasi, revisi, dan uji ulang.
+- Menguji kondisi normal, batas, kegagalan, reset, dan regresi komponen laboratorium tanpa mengubah Google Apps Script atau Google Sheet.
+
 ## 4.0.1 — 29 November 2026
 
 - Memperbaiki fullscreen slide Pemahaman Konsep setelah perubahan struktur enam tahap.

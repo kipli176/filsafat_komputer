@@ -71,3 +71,18 @@ Screenshot laboratorium tersimpan di `screenshots/lab-01.png` sampai `screenshot
 - Baris data sintetis tetap berada di Sheet karena endpoint tidak menyediakan operasi hapus.
 - Dialog unduh native tidak diarahkan ke filesystem; Blob, MIME type, dan nama file diverifikasi di browser.
 - Screenshot diperiksa pada hasil render browser; variasi perangkat fisik dan pembaca layar nyata belum diuji.
+
+## Regression finalisasi akademik 4.0.2
+
+| Area | Expected | Actual | Status |
+|---|---|---|---|
+| P6 normal/batas | Nilai 39 menyalakan lampu; batas 40 mematikannya | ON pada 39, OFF pada 40; mode science memberi alur hipotesis-bukti | Lulus |
+| P7 normal/gagal/reset | Hanya urutan baca–bandingkan–putuskan–keluaran yang valid | Urutan benar diterima; duplikat dan nilai reset ditolak | Lulus |
+| P10 normal/gagal | Jawaban wawancara diklasifikasikan sesuai jenisnya | Masalah, kebutuhan, solusi diterima pada kelas tepat; salah kelas ditolak | Lulus |
+| P13 normal/batas | Rekomendasi berubah mengikuti empat kriteria | A=92/B=41 pada skenario A; A=59/B=100 pada skenario B dan batas anggaran 750 | Lulus |
+| P15 normal/gagal/reset | Status siap memerlukan bukti, keterlacakan, revisi, dan uji ulang | Lengkap menghasilkan siap; satu syarat dilepas dan reset menghasilkan belum lengkap | Lulus |
+| 14 laboratorium | Semua scene, hasil, dan reset tetap tersedia | 14/14 dirender, memberi hasil, dan memiliki reset | Lulus |
+| Responsif terdampak | Tidak ada overflow horizontal | Lulus pada 1280, 768, dan 375 px | Lulus |
+| Console | Tidak ada error aplikasi | 0 error; 2 peringatan tracking-prevention CDN opsional | Lulus |
+
+Pengujian Google Apps Script tidak diulang karena perubahan hanya menyentuh renderer laboratorium dan tidak mengubah endpoint, payload, penyimpanan, atau fungsi sinkronisasi.
