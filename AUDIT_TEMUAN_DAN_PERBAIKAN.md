@@ -22,6 +22,11 @@ RPS revisi dan berkas PPT asli tidak tersedia di workspace. Karena itu audit aka
 | Validasi impor hanya memeriksa sebagian struktur | Data rusak dapat masuk ke state | Handler impor | Memvalidasi nomor modul, objek state, tahap, dan riwayat percobaan |
 | Laboratorium memakai parameter fiktif tanpa penanda konsisten | Hasil dapat disalahartikan sebagai pengukuran | Laboratorium | Penanda “simulasi pendidikan” dipertahankan pada setiap laboratorium dan Panduan |
 | Ketergantungan animasi/font dari CDN | Estetika/animasi berkurang saat offline | `<head>` | Pembelajaran inti tetap berjalan tanpa GSAP, confetti, dan webfont; reduced motion dihormati |
+| Tombol fullscreen menunjuk ID lama setelah refactor tahap | Fullscreen Pemahaman Konsep tidak bekerja | `vMod`, aksi `fs`, CSS fullscreen | Memulihkan container `#sp`, menambahkan layout fullscreen stabil, label keluar, dan penanganan error |
+| Header membungkus pada 1024–1280 px dan menutupi judul ketika menuju tahap | Konten terpotong dan jarak visual tidak konsisten | `.top`, breakpoint responsif | Menata ulang breakpoint 1180 px dan menjaga header satu baris hanya saat ruang cukup |
+| Reset laboratorium terpisah tanpa hierarki visual | Tombol tampak mengambang dan jaraknya tidak proporsional | `.lab-actions` | Membuat bar aksi yang menyatu dengan kartu laboratorium |
+| Navigasi tahap memperlebar dokumen pada tablet | Terjadi overflow horizontal kecil | `.stage-nav`, root layout | Membatasi container, mempertahankan scroll internal, dan mencegah overflow halaman |
+| Penyimpanan lokal memicu sinkronisasi anonim | Sheet berpotensi dipenuhi identitas acak | `save()` | Sinkronisasi otomatis hanya dijadwalkan setelah NIM tersedia; penyimpanan lokal tetap aktif |
 
 ## Konsistensi akademik yang diperiksa
 
@@ -36,5 +41,5 @@ RPS revisi dan berkas PPT asli tidak tersedia di workspace. Karena itu audit aka
 ## Keterbatasan
 
 - Verifikasi kesesuaian kata demi kata terhadap RPS revisi dan seluruh PPT tidak dapat dilakukan karena berkas sumber tidak tersedia.
-- Integrasi produksi Google Apps Script tidak diuji; endpoint diisolasi selama uji browser.
+- Integrasi produksi Google Apps Script diuji dengan identitas sintetis `TEST-PQ-V4-20261129-1245`. Baris uji sengaja diberi nama `AUTOMATED TEST - HAPUS JIKA PERLU` agar mudah dikenali.
 - Pengujian visual dilakukan pada screenshot hasil render, bukan pada perangkat fisik mahasiswa.

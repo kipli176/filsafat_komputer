@@ -19,7 +19,14 @@ Lingkungan: Chrome aktual melalui DevTools, server lokal `127.0.0.1`, Node.js sy
 | CBL | Membuka Studio CBL | 11 kolom netral tersedia | Lulus |
 | Tema dan teks | Mengaktifkan mode gelap dan huruf + | Tema aktif dan ukuran menjadi 20 px | Lulus |
 | Penyimpanan | Mengubah progres lalu membaca localStorage | State tersimpan | Lulus |
-| Endpoint | Mengisolasi `script.google.com` selama pengujian | Tidak menguji data produksi | Sesuai batasan |
+| Endpoint | Mengisolasi endpoint saat uji UI umum, lalu menguji produksi secara terpisah | Data sintetis berhasil ditulis dan dibaca kembali | Lulus |
+| Fullscreen slide | Masuk/keluar fullscreen pada Pemahaman Konsep | Container memenuhi 1280×900, navigasi tetap terlihat, label berubah sesuai status | Lulus |
+| Input laboratorium | Mengubah kontrol pada semua 14 modul | Scene atau hasil berubah pada seluruh modul; reset tersedia | Lulus |
+| Responsif tablet | Seluruh modul pada 1024×768 dan 768×1024 | Tidak ada overflow horizontal | Lulus |
+| Impor | File valid dan file berstruktur salah | Data valid dipulihkan; data salah ditolak dengan pesan | Lulus |
+| Ekspor | Membuat Blob progres | JSON `application/json`, nama `progres-philosophy-quest.json` | Lulus |
+| Google Apps Script | POST, GET, push UI, dan pull UI dengan identitas sintetis | State `done`, `qdone`, `notes`, `scores`, dan `last` kembali sesuai input | Lulus |
+| Lighthouse | Snapshot mobile | Accessibility 100, Best Practices 100, Agentic Browsing 100; meta description kemudian ditambahkan untuk temuan SEO | Lulus |
 
 ## Pemeriksaan per modul
 
@@ -50,9 +57,17 @@ Lingkungan: Chrome aktual melalui DevTools, server lokal `127.0.0.1`, Node.js sy
 
 Screenshot laboratorium tersimpan di `screenshots/lab-01.png` sampai `screenshots/lab-14.png`. Nomor file mengikuti urutan 14 modul, sehingga setelah pertemuan 7, `lab-08.png` mewakili pertemuan 9.
 
+## Uji integrasi Google Apps Script
+
+- ID uji: `TEST-PQ-V4-20261129-1245`
+- Nama: `AUTOMATED TEST - HAPUS JIKA PERLU`
+- POST langsung mengembalikan `ok: true`.
+- GET langsung mengembalikan state yang sama.
+- Fungsi aplikasi `push()` menulis progres dan `pull()` memulihkan `done: [1,2]`, `qdone: [1]`, catatan uji, skor, dan `last: 1`.
+- Data mahasiswa tidak digunakan atau diubah.
+
 ## Keterbatasan pengujian
 
-- Pengujian endpoint Google Apps Script sengaja tidak dilakukan.
-- Ekspor dipastikan memiliki handler dan menghasilkan Blob melalui inspeksi kode; dialog unduh browser tidak diverifikasi sampai filesystem browser.
-- Impor divalidasi pada struktur kode dan state, tetapi alur pemilih file native tidak diotomasi.
+- Baris data sintetis tetap berada di Sheet karena endpoint tidak menyediakan operasi hapus.
+- Dialog unduh native tidak diarahkan ke filesystem; Blob, MIME type, dan nama file diverifikasi di browser.
 - Screenshot diperiksa pada hasil render browser; variasi perangkat fisik dan pembaca layar nyata belum diuji.
