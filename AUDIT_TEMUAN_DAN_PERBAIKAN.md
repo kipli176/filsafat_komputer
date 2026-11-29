@@ -17,6 +17,7 @@ RPS resmi tersedia sebagai `REVISI RPS GASAL 2026-2027 TEKNIK KOMPUTER (1).docx`
 | AKD-03 | 10 | Dua checkbox belum merepresentasikan penggalian masalah dan kebutuhan pengguna | Solusi teknologi dapat dipilih sebelum kebutuhan dipahami | Menambahkan wawancara virtual serta klasifikasi masalah, kebutuhan fungsional, dan pilihan solusi | Klasifikasi tepat diterima; klasifikasi kebutuhan sebagai solusi ditolak — lulus |
 | AKD-04 | 13 | Hasil berbasis anggaran saja belum menjadi matriks keputusan multikriteria | Trade-off alternatif tidak transparan | Menambahkan matriks biaya, keandalan, ketersediaan petugas, dan kemampuan perawatan | Parameter rendah mendukung A (92:41); kondisi kompleks mendukung B (59:100); rekomendasi dinyatakan tidak mutlak — lulus |
 | AKD-05 | 15 | Dua checkbox belum menguji evaluasi bukti dan tindak lanjut presentasi | Masukan dapat dianggap selesai tanpa revisi dan pengujian ulang | Menambahkan siklus pertanyaan, bukti, keterlacakan, revisi, dan uji ulang | Status siap hanya muncul saat bukti, keterlacakan, revisi, dan uji ulang lengkap; gagal/reset kembali belum lengkap — lulus |
+| UI-01 | Semua | Sudut bawah kiri kartu laboratorium masih membulat saat bar reset ditempelkan | Garis batas tampak terputus dan tombol reset terlihat tidak menyatu | Mengubah kedua sudut bawah kartu laboratorium menjadi siku agar tersambung dengan bar reset | Radius kartu `18px 18px 0 0` dan bar `0 0 14px 14px`; desktop serta 375 px tanpa overflow — lulus |
 
 ## Temuan dan tindakan
 

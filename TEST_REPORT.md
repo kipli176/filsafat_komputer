@@ -86,3 +86,7 @@ Screenshot laboratorium tersimpan di `screenshots/lab-01.png` sampai `screenshot
 | Console | Tidak ada error aplikasi | 0 error; 2 peringatan tracking-prevention CDN opsional | Lulus |
 
 Pengujian Google Apps Script tidak diulang karena perubahan hanya menyentuh renderer laboratorium dan tidak mengubah endpoint, payload, penyimpanan, atau fungsi sinkronisasi.
+
+### Regression tampilan reset 4.0.3
+
+Kartu laboratorium dan bar reset kini memiliki sambungan sudut konsisten. Tombol tetap terbaca, dapat diklik, dan tidak menimbulkan overflow pada viewport 1280 px maupun 375 px.

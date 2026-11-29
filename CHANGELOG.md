@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.3 — 29 November 2026
+
+- Memperbaiki sudut bawah kartu laboratorium agar menyatu secara konsisten dengan bar tombol reset.
+
 ## 4.0.2 — 29 November 2026
 
 - Memvalidasi 14 modul terhadap `REVISI RPS GASAL 2026-2027 TEKNIK KOMPUTER (1).docx` dan materi slide yang tertanam di aplikasi.
