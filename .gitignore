@@ -1,0 +1,16 @@
+# Log & crash browser
+debug.log
+
+# Tool lokal page-bridge (server MCP + ekstensi Chrome)
+page-bridge/
+
+# Python (page-bridge server)
+__pycache__/
+*.pyc
+
+# Output MCP page-bridge
+captures/
+
+# OS
+Thumbs.db
+.DS_Store

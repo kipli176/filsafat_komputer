@@ -1,0 +1,4 @@
+interface:
+  display_name: "Philosophy Quest Meeting"
+  short_description: "Susun materi, narasi, audio, dan pemutar tiap pertemuan"
+  default_prompt: "Terapkan model Pertemuan 1 untuk menyelesaikan pertemuan berikutnya di Philosophy Quest."

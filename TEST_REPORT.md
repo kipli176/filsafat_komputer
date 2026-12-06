@@ -55,7 +55,7 @@ Lingkungan: Chrome aktual melalui DevTools, server lokal `127.0.0.1`, Node.js sy
 
 ## Screenshot
 
-Screenshot laboratorium tersimpan di `screenshots/lab-01.png` sampai `screenshots/lab-14.png`. Nomor file mengikuti urutan 14 modul, sehingga setelah pertemuan 7, `lab-08.png` mewakili pertemuan 9.
+Screenshot laboratorium (14 file `lab-01.png` sampai `lab-14.png`) tidak lagi disertakan dalam repositori. Hasil visual laboratorium dapat diperiksa langsung pada tiap modul di aplikasi.
 
 ## Uji integrasi Google Apps Script
 
