@@ -8,59 +8,59 @@ Gaya suara: dosen yang ramah, jelas, tenang, dan mengajak berpikir. Gunakan temp
 
 ---
 
-## Slide 1 — Fokus Pertemuan Hari Ini
+## Slide 1 — Target Kelompokmu Hari Ini
 
-Selamat datang pada pertemuan kelima belas. Ini adalah pertemuan penutup dari rangkaian analisis dan perancangan kita. Hari ini setiap kelompok akan mempresentasikan hasil analisis kebutuhannya. Fokusnya bukan sekadar tampil, tetapi menyajikan hasil secara sistematis, menjelaskan model dan rancangan yang mengintegrasikan perangkat keras dan perangkat lunak, mempertahankan argumentasi terhadap pertanyaan, mengevaluasi masukan, dan menentukan perbaikan yang diperlukan pada rancangan. Mari kita gunakan pertemuan ini untuk saling belajar.
+Selamat datang pada pertemuan kelima belas. Hari ini kelompokmu akan menunjukkan perjalanan dari masalah sampai rancangan solusi. Targetnya bukan sekadar tampil di depan kelas. Kelompokmu perlu menjelaskan masalah dan kebutuhan secara runtut, menunjukkan integrasi perangkat keras dan perangkat lunak, serta mempertahankan pilihan solusi menggunakan bukti. Setelah menerima pertanyaan, catat masukan, periksa relevansinya, lalu tentukan bagian yang perlu direvisi dan diuji ulang. Tujuan akhirnya adalah menghasilkan rancangan yang dapat dipertanggungjawabkan.
 
-Perkiraan durasi: 45–55 detik.
-
----
-
-## Slide 2 — Urutan Presentasi Kelompok
-
-Agar presentasi terstruktur, ikuti urutan berikut. Pertama, masalah dan konteks kasus. Kedua, pengguna, tujuan, dan kebutuhan sistem. Ketiga, abstraksi atau model berupa input, process, dan output. Keempat, fungsi perangkat keras dan perangkat lunak beserta integrasinya. Kelima, minimal dua alternatif solusi. Keenam, perbandingan alternatif dan solusi yang dipilih. Ketujuh, alasan, manfaat, keterbatasan, dan konsekuensi dari solusi tersebut. Urutan ini membuat cerita kelompok mudah diikuti.
-
-Perkiraan durasi: 45–55 detik.
+Perkiraan durasi: 30–40 detik.
 
 ---
 
-## Slide 3 — Aturan Waktu Presentasi
+## Slide 2 — Susun Presentasimu dengan Alur Ini
 
-Ada aturan waktu yang perlu diperhatikan. Presentasi kelompok sekitar enam menit. Tanya jawab dan masukan sekitar tiga menit. Pergantian kelompok sekitar satu menit. Jika jumlah kelompok banyak, dosen bisa memperpendek presentasi menjadi empat sampai lima menit. Yang penting, semua anggota kelompok sebaiknya memahami rancangan, walaupun tidak semuanya harus berbicara panjang. Penguasaan materi lebih penting daripada banyaknya orang yang berbicara.
+Susun presentasimu sebagai alur keputusan yang mudah diikuti. Mulailah dari masalah dan konteks kasus, lalu kenalkan pengguna, tujuan, dan kebutuhan sistem. Setelah itu tampilkan model input, process, dan output. Jelaskan fungsi perangkat keras, perangkat lunak, serta cara keduanya terintegrasi. Tunjukkan minimal dua alternatif, bandingkan, kemudian nyatakan pilihan kelompokmu. Tutup dengan alasan, bukti, manfaat, keterbatasan, dan konsekuensinya. Dengan alur ini, audiens dapat menelusuri bagaimana kelompokmu bergerak dari masalah menuju solusi.
+
+Perkiraan durasi: 35–45 detik.
+
+---
+
+## Slide 3 — Kelola Waktu dan Peran Kelompokmu
+
+Kelola waktu dan peran sebelum kelompokmu tampil. Rencana dasarnya adalah sekitar enam menit presentasi, tiga menit tanya jawab, dan satu menit pergantian. Jika durasi yang ditetapkan berbeda, pertahankan bagian paling penting: masalah, kebutuhan, solusi, alasan, dan bukti. Tentukan siapa yang membuka, menjelaskan model, dan menutup. Semua anggota tetap harus memahami keseluruhan rancangan agar dapat membantu menjawab pertanyaan. Latih juga perpindahan pembicara dan siapkan satu bagian yang dapat dipersingkat jika waktu terbatas.
+
+Perkiraan durasi: 30–40 detik.
+
+---
+
+## Slide 4 — Periksa Kesiapan Kelompokmu
+
+Sebelum presentasi, gunakan kriteria penilaian sebagai daftar periksa kelompokmu. Pastikan masalah dan kebutuhan sudah tepat, rancangan benar-benar menjawab kebutuhan, dan hubungan perangkat keras dengan perangkat lunak terlihat jelas. Periksa apakah model mudah ditelusuri dan pilihan solusi didukung perbandingan serta alasan. Kelompokmu juga perlu siap menjelaskan keterbatasan, kondisi gagal, dan bukti yang digunakan. Terakhir, siapkan cara mencatat masukan. Jika satu bagian belum siap, perbaiki sebelum tampil.
+
+Perkiraan durasi: 25–35 detik.
+
+---
+
+## Slide 5 — Berikan Peer Review yang Membantu
+
+Saat kelompok lain presentasi, dengarkan sebagai rekan yang membantu memperkuat rancangan. Gunakan pola tiga langkah: tanyakan, berikan alasan, lalu sarankan. Misalnya, mengapa memilih solusi otomatis, dan apakah kompleksitasnya memang diperlukan pengguna? Apa yang terjadi jika sensor menghasilkan data yang salah? Kebutuhan mana yang belum terlihat dalam model? Masukan yang baik menunjuk bagian tertentu, menjelaskan alasannya, dan menawarkan arah perbaikan. Hindari komentar yang hanya berbunyi bagus atau kurang tanpa penjelasan.
+
+Perkiraan durasi: 30–40 detik.
+
+---
+
+## Slide 6 — Ubah Masukan Menjadi Keputusan Revisi
+
+Setelah menerima masukan, ubahlah masukan itu menjadi keputusan yang jelas. Pertama, catat klaim atau kelemahan yang ditunjukkan. Kedua, periksa hubungannya dengan masalah, kebutuhan, dan bukti. Ketiga, putuskan apakah masukan diterima, ditolak, atau perlu diuji lebih lanjut. Keempat, tindak lanjuti dengan revisi dan pengujian ulang. Jika masukan tidak digunakan, tuliskan alasannya. Dengan cara ini, kelompokmu tidak mengikuti semua kritik secara buta, tetapi juga tidak menolaknya tanpa pemeriksaan.
+
+Perkiraan durasi: 30–40 detik.
+
+---
+
+## Slide 7 — Produk Akhir Setelah Presentasi
+
+Setelah presentasi, pekerjaan kelompokmu belum selesai. Lengkapi daftar masukan, keputusan atas setiap masukan, alasan keputusan, bagian yang direvisi, dan bukti pengujian ulang. Satukan hasilnya dalam laporan tiga sampai lima halaman, bahan presentasi, model atau rancangan, argumentasi pemilihan solusi, dan sumber yang digunakan. Inilah penutup alur pertemuan sembilan sampai lima belas: masalah, kebutuhan, model, integrasi, alternatif, evaluasi, lalu revisi. Untuk exit ticket, tuliskan satu revisi terpenting kelompokmu dan bukti yang diperlukan untuk menunjukkan bahwa revisi itu lebih baik.
 
 Perkiraan durasi: 40–50 detik.
-
----
-
-## Slide 4 — Apa yang Dinilai?
-
-Apa saja yang dinilai dalam presentasi ini? Pertama, ketepatan analisis masalah dan kebutuhan. Kedua, kesesuaian rancangan dengan masalah. Ketiga, keterpaduan perangkat keras dan perangkat lunak. Keempat, kejelasan model atau diagram. Kelima, kualitas argumentasi dan alasan pemilihan solusi. Keenam, kemampuan menjawab pertanyaan. Ketujuh, kemampuan menerima masukan dan memperbaiki rancangan. Semua kriteria ini menunjukkan bahwa yang dinilai bukan sekadar tampilan, tetapi kualitas berpikir.
-
-Perkiraan durasi: 45–55 detik.
-
----
-
-## Slide 5 — Panduan Peer Review
-
-Saat kelompok lain presentasi, tugasmu bukan hanya mendengarkan. Jangan hanya berkata bagus atau kurang. Gunakan pola tiga langkah: tanyakan, berikan alasan, lalu sarankan. Contoh pertanyaan yang baik: mengapa memilih solusi otomatis? Apakah tambahan kompleksitasnya diperlukan oleh pengguna? Bagaimana jika sensor memberikan data yang salah? Apakah ada kebutuhan pengguna yang belum masuk ke dalam model? Pertanyaan seperti ini mendorong kelompok untuk berpikir lebih dalam.
-
-Perkiraan durasi: 45–55 detik.
-
----
-
-## Slide 6 — Setelah Mendapat Masukan
-
-Setelah menerima masukan, tidak semua harus langsung diterima. Periksa dulu: apakah masukan itu relevan dengan masalah dan kebutuhan? Jika relevan, jelaskan bagian rancangan yang perlu diperbaiki. Jika masukan tidak digunakan, kelompok tetap harus mampu menjelaskan alasannya. Perbaikan bisa menyentuh kebutuhan, model, fungsi komponen, alternatif, atau argumentasi. Yang terpenting, proses menerima dan memilah masukan ini adalah bagian dari menjadi engineer yang baik.
-
-Perkiraan durasi: 45–55 detik.
-
----
-
-## Slide 7 — Penutup: Dari Masalah Menjadi Solusi
-
-Sebagai penutup, mari kita lihat kembali alur besarnya. Dari pertemuan sembilan sampai lima belas, kita membentuk satu alur: masalah, kebutuhan, abstraksi dan model, perangkat keras ditambah perangkat lunak, alternatif, evaluasi, argumentasi, lalu perbaikan. Filsafat Ilmu Komputer membantu kita tidak hanya bertanya apakah sistem bekerja, tetapi juga apa dasarnya, bagaimana kita tahu, untuk apa, dan apa konsekuensinya. Hasil akhir dari CBL adalah laporan tiga sampai lima halaman, bahan presentasi, rancangan atau model, argumentasi pemilihan solusi, dan sumber yang digunakan. Simpan hasil evaluasi hari ini sebagai dasar perbaikan sebelum evaluasi akhir. Selamat bekerja, dan sampai jumpa.
-
-Perkiraan durasi: 50–60 detik.
 
 ---
 

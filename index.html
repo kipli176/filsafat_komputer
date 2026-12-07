@@ -269,11 +269,125 @@ X.cl[10].i=[['Tanaman terlambat disiram',0,'Masalah.'],['Petugas mengetahui kond
 X.lab[6]=['Cahaya relatif (0–100)','Ambang gelap (0–100)','Pengamatan: gelap. Rancang aturan agar lampu menyala.','Pengamatan: terang. Rancang aturan agar lampu mati.','Lampu: pengamatan dan rancangan'];
 X.lab[7][0]='Cahaya relatif (0–100)';X.lab[7][1]='Ambang gelap (0–100)';
 X.lab[14]=['Kelembapan tanah (%)','Ambang kering (%)','Tanah kering: rancangan meminta penyiraman.','Tanah cukup lembap: rancangan menghentikan penyiraman.','Uji rancangan kebun'];
+const MEETING_3=M.find(m=>m.n===3);
+Object.assign(MEETING_3.slides[1],{
+  title:'Ontologi: Objek Material dan Objek Formal',
+  body:`Ontologi menanyakan apa yang ada dan apa yang menjadi objek kajian suatu ilmu.
+OBJEK MATERIAL — hal yang dikaji. Dalam ilmu komputer: data, informasi, algoritma, program, komputasi, hardware, dan sistem komputer.
+OBJEK FORMAL — sudut pandang yang digunakan untuk mengkaji objek tersebut.
+Dalam pertemuan ini, ilmu komputer memandangnya dari cara data direpresentasikan dan diproses melalui algoritma, program, serta sistem komputasi.
+Singkatnya: objek material menjawab “apa yang dikaji?”, objek formal menjawab “dikaji dari sudut pandang apa?”`});
+Object.assign(MEETING_3.slides[5],{
+  title:'Penerapan: Sistem Absensi Berbasis Sensor',
+  body:`Pada sistem absensi, sensor membaca identitas, program menjalankan aturan, lalu sistem menyimpan hasil kehadiran.
+OBJEK MATERIAL: data identitas, informasi kehadiran, algoritma, program, sensor, dan sistem absensi.
+OBJEK FORMAL: cara unsur-unsur itu direpresentasikan, diproses, dan dihubungkan untuk menghasilkan informasi kehadiran.
+Tugas analisis:
+• Pilih dua objek material pada sistem.
+• Jelaskan sudut pandang formal yang digunakan untuk mengkajinya.
+• Bedakan unsur abstrak dan fisiknya.`});
+Object.assign(MEETING_3.slides[6],{
+  title:'Rangkuman, Exit Ticket, dan Jembatan',
+  body:`ONTOLOGI → bertanya tentang apa yang ada dan menjadi objek kajian.
+OBJEK MATERIAL → apa yang dikaji.
+OBJEK FORMAL → dari sudut pandang apa objek itu dikaji.
+Ilmu komputer mengkaji unsur abstrak dan fisik serta hubungannya dalam proses komputasi.
+Exit ticket: pilih satu sistem komputer, sebutkan dua objek materialnya, jelaskan sudut pandang formalnya, lalu hubungkan satu unsur abstrak dengan satu unsur fisik.
+Pertemuan 4: bagaimana kita memperoleh dan membenarkan pengetahuan tentang objek itu?`});
+MEETING_3.quiz=[
+  'Pernyataan mana yang tepat tentang objek material dan objek formal?',
+  'Data absensi adalah objek material; cara data diproses menjadi informasi kehadiran merupakan sudut pandang formal.',
+  'Sensor adalah objek formal karena berbentuk perangkat fisik.',
+  'Objek material adalah hal yang dikaji; objek formal adalah sudut pandang yang digunakan untuk mengkajinya.'
+];
+const MEETING_15=M.find(m=>m.n===15);
+Object.assign(MEETING_15.slides[0],{
+  title:'Target Kelompokmu Hari Ini',
+  body:`Pada akhir pertemuan, kelompokmu mampu:
+• Menyajikan masalah, kebutuhan, model, dan rancangan secara runtut.
+• Menjelaskan integrasi hardware–software dan alasan memilih solusi.
+• Menjawab pertanyaan menggunakan bukti, bukan sekadar pendapat.
+• Mencatat masukan dan memeriksa relevansinya.
+• Menentukan bagian rancangan yang perlu direvisi dan diuji ulang.
+Tujuan akhirnya bukan presentasi yang tampak bagus, tetapi rancangan yang dapat dipertanggungjawabkan.`});
+Object.assign(MEETING_15.slides[1],{
+  title:'Susun Presentasimu dengan Alur Ini',
+  body:`1. Jelaskan masalah dan konteks kasus.
+2. Kenalkan pengguna, tujuan, dan kebutuhan sistem.
+3. Tampilkan model input → process → output.
+4. Jelaskan fungsi hardware, software, dan integrasinya.
+5. Tunjukkan minimal dua alternatif solusi.
+6. Bandingkan alternatif dan nyatakan pilihan kelompokmu.
+7. Tutup dengan alasan, bukti, manfaat, keterbatasan, dan konsekuensi.
+Gunakan alur ini agar audiens dapat menelusuri keputusanmu dari masalah sampai solusi.`});
+Object.assign(MEETING_15.slides[2],{
+  title:'Kelola Waktu dan Peran Kelompokmu',
+  body:`Rencana waktu: presentasi ±6 menit, tanya jawab ±3 menit, dan pergantian ±1 menit.
+Jika dosen menetapkan durasi berbeda, sesuaikan tanpa menghilangkan masalah, kebutuhan, solusi, alasan, dan bukti utama.
+Sebelum tampil:
+• Pilih siapa yang membuka, menjelaskan model, dan menutup.
+• Pastikan semua anggota memahami keseluruhan rancangan.
+• Latih perpindahan pembicara dan jawaban singkat berbasis bukti.
+• Siapkan satu bagian yang dapat dipersingkat jika waktu terbatas.`});
+Object.assign(MEETING_15.slides[3],{
+  title:'Periksa Kesiapan Kelompokmu',
+  body:`Sebelum presentasi, gunakan daftar periksa berikut:
+□ Masalah dan kebutuhan dijelaskan dengan tepat.
+□ Rancangan menjawab kebutuhan pengguna.
+□ Hubungan hardware–software terlihat jelas.
+□ Model atau diagram mudah ditelusuri.
+□ Pilihan solusi didukung perbandingan dan alasan.
+□ Kelompok siap menjawab keterbatasan dan kondisi gagal.
+□ Masukan akan dicatat untuk dasar revisi.
+Jika satu bagian belum siap, perbaiki sebelum presentasi.`});
+Object.assign(MEETING_15.slides[4],{
+  title:'Berikan Peer Review yang Membantu',
+  body:`Saat kelompok lain presentasi, dengarkan sebagai rekan yang membantu memperkuat rancangan.
+Gunakan pola: TANYAKAN → BERIKAN ALASAN → SARANKAN.
+Contoh:
+• “Mengapa memilih solusi otomatis? Apakah kompleksitasnya diperlukan pengguna?”
+• “Apa yang terjadi jika sensor menghasilkan data yang salah?”
+• “Kebutuhan mana yang belum terlihat pada model?”
+Masukan yang baik menyebut bagian tertentu, alasan, dan kemungkinan perbaikan—bukan hanya “bagus” atau “kurang”.`});
+Object.assign(MEETING_15.slides[5],{
+  title:'Ubah Masukan Menjadi Keputusan Revisi',
+  body:`Untuk setiap masukan, lakukan empat langkah:
+1. CATAT klaim atau kelemahan yang ditunjukkan.
+2. PERIKSA relevansinya terhadap masalah, kebutuhan, dan bukti.
+3. PUTUSKAN: diterima, ditolak, atau perlu diuji lebih lanjut.
+4. TINDAK LANJUTI dengan revisi dan pengujian ulang.
+Jika masukan tidak digunakan, tuliskan alasan yang dapat dipertanggungjawabkan.
+Bagian yang mungkin berubah: kebutuhan, model, fungsi komponen, alternatif, atau argumentasi.`});
+Object.assign(MEETING_15.slides[6],{
+  title:'Produk Akhir Setelah Presentasi',
+  body:`Lengkapi hasil kelompokmu dengan:
+• Daftar masukan dan sumbernya.
+• Keputusan atas setiap masukan beserta alasan.
+• Bagian rancangan yang direvisi.
+• Bukti hasil pengujian ulang.
+• Laporan 3–5 halaman, bahan presentasi, model/rancangan, argumentasi solusi, dan sumber yang digunakan.
+Alur P9–P15: MASALAH → KEBUTUHAN → MODEL → INTEGRASI → ALTERNATIF → EVALUASI → REVISI.
+Exit ticket: tuliskan satu revisi terpenting kelompokmu dan bukti yang diperlukan untuk menyatakan revisi itu lebih baik.`});
+const QUIZ_DISTRACTORS={
+  2:'Mengulang dugaan yang sama tanpa melakukan pengujian.',
+  3:'Objek material dan objek formal adalah istilah berbeda untuk hal yang sama.',
+  4:'Menguji satu hasil yang kebetulan cocok lalu langsung menyimpulkan.',
+  5:'Utamakan kemudahan sistem tanpa menilai dampaknya bagi pengguna.',
+  6:'Langsung memasang komponen tanpa menetapkan kebutuhan dan kriteria uji.',
+  7:'Tentukan kondisi lampu sebelum nilai cahaya dibaca.',
+  9:'Sensor dan lampu saja tanpa memeriksa aliran data serta kendali.',
+  10:'Memakai sensor tipe tertentu sebelum masalah pengguna dipahami.',
+  11:'Nama petugas yang terakhir melewati kebun.',
+  12:'Pompa mengambil keputusan sendiri tanpa data dan aturan program.',
+  13:'Pilih alternatif termurah tanpa memeriksa fungsi dan risikonya.',
+  14:'Daftar komponen tanpa hubungan dengan masalah dan kebutuhan.',
+  15:'Terima semua masukan tanpa memeriksa relevansi dan buktinya.'
+};
 function journey(m){const r=JOURNEY[m.n],order=[0,1,2].sort((a,b)=>((a+m.n)%3)-((b+m.n)%3));return `<section class="panel"><p class="mut">Kasus utama · ${esc(CASES[m.n])} · tahap ${CI+1}/14 (kasus fiktif)</p><h3>Mulai dari masalah</h3><p>${esc(r[0])}</p><h4>${esc(r[1])}</h4>${order.map(j=>`<button class="opt" data-a="journey" data-j="${j}">${esc(r[2+j])}</button>`).join('')}<p id="jf" aria-live="polite">${S.notes['jok'+m.n]?'Tantangan pernah dijawab tepat.':''}</p><details><summary>Catatan pembelajaran</summary><p>${esc(r[6])}</p><textarea id="journey-${m.n}" name="journey-${m.n}" data-note="j${m.n}" aria-label="Catatan pembelajaran">${esc(S.notes['j'+m.n])}</textarea>${CI?`<p class="mut">Catatan tahap sebelumnya: ${esc(S.notes['j'+M[CI-1].n]||'Belum diisi')}</p>`:''}</details></section>`}
 function about(){const G=[['Ontologi','Kajian tentang apa yang ada atau menjadi objek kajian.'],['Epistemologi','Kajian tentang sumber, cara memperoleh, dan dasar pembenaran pengetahuan.'],['Aksiologi','Kajian tentang nilai, tujuan, manfaat, dampak, dan tanggung jawab.'],['Algoritma','Urutan langkah logis untuk menyelesaikan persoalan.'],['Program','Implementasi instruksi yang dapat dijalankan komputer.'],['Abstraksi','Pemilihan unsur yang relevan terhadap tujuan model.'],['Model','Representasi terarah dari sebagian aspek dunia nyata.'],['Autentikasi','Proses memeriksa bukti identitas; bukan kepastian mutlak tentang orangnya.'],['Trade-off','Pertukaran keuntungan dan keterbatasan antarpilihan.']];$('#main').innerHTML=`<h2>Tentang Philosophy Quest v4.0</h2><div class="panel"><h3>Panduan belajar</h3><p>Pilih Materi untuk daftar sederhana atau Peta untuk petualangan. Setiap modul memiliki enam tahap: cerita, konsep, laboratorium, misi, cek pemahaman, serta refleksi. Posisi slide dan tahap disimpan di perangkat.</p><p><b>XP adalah penghargaan partisipasi, bukan nilai akademik.</b> Progres materi dan hasil latihan ditampilkan terpisah. Esai dan proyek CBL tetap dinilai dosen.</p><p>Semua angka laboratorium adalah parameter simulasi pendidikan, bukan hasil pengukuran perangkat nyata. Gunakan hasil untuk memahami sebab-akibat, bukan sebagai klaim kepastian.</p><p>Untuk dosen: gunakan kasus pembuka untuk diskusi, laboratorium untuk menguji kondisi, dan refleksi untuk menilai argumentasi mahasiswa.</p></div><div class="panel"><h3>Glosarium ringkas</h3><div class="glossary-grid">${G.map(x=>`<div><b>${x[0]}</b><br>${x[1]}</div>`).join('')}</div></div><div class="panel"><h3>Pustaka sesuai materi</h3><p>Suriasumantri, J. S. (2017). <i>Filsafat Ilmu: Sebuah Pengantar Populer</i>.</p><p>Rapaport, W. J. (2023). <i>Philosophy of Computer Science</i>. Wiley-Blackwell.</p><p>Angius, N., Primiero, G., & Turner, R. <i>The Philosophy of Computer Science</i>. Stanford Encyclopedia of Philosophy.</p></div>`}
 
 function vMod(){
-  const m=M[CI],q=CQ,i=CI,sh=shuffle(m.quiz.slice(1,-1)),T=X.t[m.n],LB=X.lab[m.n],lab=!!LB,savedK=Math.max(0,Math.min(m.slides.length-1,Number(S.notes["slide"+m.n])||0));
+  const m=M[CI],q=CQ,i=CI,sh=shuffle([...m.quiz.slice(1,-1),...(QUIZ_DISTRACTORS[m.n]?[QUIZ_DISTRACTORS[m.n]]:[])]),T=X.t[m.n],LB=X.lab[m.n],lab=!!LB,savedK=Math.max(0,Math.min(m.slides.length-1,Number(S.notes["slide"+m.n])||0));
   K=savedK;
   S.last=i;save();
   $('#main').innerHTML=`<button class="btn" data-a="tab" data-v="learn">Daftar materi</button>
@@ -419,11 +533,22 @@ function quiz(b){
 }
 
 function vPractice(){
-  $('#main').innerHTML=`<h2>Latihan mandiri</h2><p>Bukan soal ujian resmi. Esai diperiksa sendiri memakai petunjuk evaluasi diri.</p><div class="tiles"><button class="tile" data-a="exam" data-f="0"><b>Latihan UTS</b><small>Konsep pertemuan 1–7</small></button><button class="tile" data-a="exam" data-f="1"><b>Latihan UAS</b><small>Analisis pertemuan 9–15</small></button></div>`;
+  $('#main').innerHTML=`<h2>Latihan dan simulasi evaluasi</h2><p>Ini latihan terbuka, bukan soal ujian resmi. Gunakan untuk memeriksa pemahaman dan memperbaiki alasan sebelum ujian.</p><div class="tiles"><button class="tile" data-a="exam" data-f="0"><b>Latihan UTS</b><small>3 stimulus · konsep dan argumentasi · P1–P7</small></button><button class="tile" data-a="exam" data-f="1"><b>Latihan UAS</b><small>1 kasus terpadu · analisis dan rancangan · P9–P15</small></button></div><div class="panel"><h3>Bagaimana latihan ini digunakan?</h3><p><b>UTS</b> bergerak dari mengenali konsep, menilai bukti, lalu menyusun alasan. <b>UAS</b> meminta kamu menelusuri satu kasus dari masalah sampai solusi dan keterbatasannya.</p><p class="mut">Pilihan objektif mendapat umpan balik langsung. Jawaban uraian dinilai dengan rubrik, bukan sekadar benar atau salah.</p></div>`;
 }
+const UTS_CASES=[
+  {title:'Stimulus 1 · Transaksi ATM',text:'Seseorang memasukkan kartu dan PIN yang cocok. ATM mengizinkan penarikan uang. Belakangan diketahui kartu tersebut dipinjam tanpa izin pemilik.',qs:[['Kesimpulan yang paling dapat dipertanggungjawabkan adalah …',['ATM membuktikan pengguna merupakan pemilik rekening.','ATM berhasil mencocokkan kredensial, tetapi identitas dan izin pengguna belum pasti.','Semua transaksi dengan PIN benar pasti sah.'],1,'Kecocokan teknis adalah bukti autentikasi, bukan kepastian identitas atau izin.'],['Manakah pertanyaan filosofis pada kasus tersebut?',['Bagaimana ATM membaca kartu?','Berapa lama proses verifikasi PIN?','Apa dasar kita menyatakan transaksi itu sah?'],2,'Pertanyaan filosofis memeriksa dasar, makna, asumsi, atau nilai—bukan hanya cara kerja.']],prompt:'Jelaskan perbedaan antara keberhasilan teknis ATM dan dasar menyatakan transaksi sah. Sertakan satu keterbatasan dari kesimpulanmu.',hint:'Jawaban kuat menyebut apa yang terbukti, apa yang belum terbukti, alasan, dan keterbatasannya.'},
+  {title:'Stimulus 2 · Gangguan Wi-Fi',text:'Laptop A tidak dapat tersambung ke Wi-Fi. Mahasiswa menyimpulkan router rusak. Laptop B kemudian diuji pada router yang sama dan dapat tersambung.',qs:[['Apa arti hasil pengujian laptop B?',['Router pasti sempurna dalam semua kondisi.','Dugaan router rusak melemah dan pemeriksaan perlu beralih ke laptop A atau interaksinya.','Laptop A pasti harus diganti.'],1,'Bukti mempersempit dugaan, tetapi belum membuktikan satu penyebab secara mutlak.'],['Pengujian lanjutan yang paling baik adalah …',['Mengubah banyak pengaturan sekaligus.','Menguji satu kemungkinan penyebab pada kondisi yang dicatat.','Memilih penyebab yang paling sering disebut teman.'],1,'Perubahan yang terkontrol membuat hubungan antara tindakan dan hasil lebih dapat diperiksa.']],prompt:'Susun hipotesis lanjutan dan satu pengujian terkontrol. Jelaskan hasil apa yang akan menguatkan atau melemahkan hipotesismu.',hint:'Bedakan hipotesis, prosedur, bukti yang diharapkan, dan kesimpulan sementara.'},
+  {title:'Stimulus 3 · Lampu Otomatis',text:'Lampu teras dirancang menyala ketika gelap. Sensor mengirim nilai cahaya, program membandingkannya dengan ambang, dan pengendali menyalakan lampu.',qs:[['Manakah unsur abstrak dalam sistem?',['Aturan perbandingan nilai dengan ambang.','Sensor cahaya.','Kabel penghubung.'],0,'Aturan dan algoritma bersifat abstrak; sensor serta kabel merupakan implementasi fisik.'],['Pernyataan yang tepat tentang science dan engineering adalah …',['Science menyelidiki penyebab; engineering merancang dan menguji solusi sesuai kebutuhan.','Science dan engineering selalu menghasilkan kegiatan yang sama.','Engineering tidak memerlukan bukti pengujian.'],0,'Keduanya berhubungan, tetapi memiliki fokus berbeda: menjelaskan dan merancang.']],prompt:'Tuliskan algoritma ringkas lampu otomatis, bedakan algoritma dari program, lalu sebutkan satu trade-off rancangan.',hint:'Jawaban kuat memuat urutan input–proses–output, perbedaan konsep dan implementasi, serta konsekuensi pilihan.'}
+];
+const UAS_FIELDS=[['Masalah, pengguna, dan tujuan','Nyatakan masalah tanpa langsung menyebut alat. Siapa penggunanya dan perubahan apa yang dibutuhkan?'],['Kebutuhan dan batasan','Tuliskan kebutuhan fungsional, kebutuhan kualitas, serta sedikitnya dua batasan konteks.'],['Abstraksi dan model IPO','Pilih data yang relevan dan gambarkan alur input → process → output dengan kata-kata.'],['Integrasi hardware–software','Jelaskan fungsi setiap komponen dan bagaimana data, keputusan, serta tindakan mengalir.'],['Dua alternatif solusi','Buat alternatif bantuan manusia dan alternatif otomatis. Jangan hanya mengganti merek komponen.'],['Perbandingan dan trade-off','Bandingkan berdasarkan kebutuhan, kompleksitas, biaya, keandalan, dan risiko.'],['Pilihan dan argumentasi','Pilih satu alternatif; berikan alasan, bukti yang diperlukan, dan keterbatasannya.'],['Pengujian dan perbaikan','Tentukan cara menguji sistem, kemungkinan kegagalan, serta perbaikan jika hasil tidak sesuai.'],['Perspektif filsafat','Jelaskan satu persoalan ontologis, epistemologis, dan aksiologis yang relevan dengan rancangan.']];
+function examObjective(q,caseNo,qNo){return `<div class="panel"><p><b>${caseNo}.${qNo}</b> ${esc(q[0])}</p>${q[1].map((x,i)=>`<button class="opt" data-a="examopt" data-c="${caseNo-1}" data-q="${qNo-1}" data-j="${i}">${esc(x)}</button>`).join('')}<p class="mut exam-feedback" aria-live="polite"></p></div>`}
 function vExam(){
   const f=!!CI;
-  $('#main').innerHTML=`<button class="btn" data-a="tab" data-v="practice">Pilihan latihan</button><h2 style="margin-top:16px">Latihan esai ${f?'UAS':'UTS'}</h2><p>Jawaban tidak dinilai otomatis.</p>${M.filter(m=>f?m.n>=9:m.n<=7).map(m=>`<div class="panel"><h3>${esc(JOURNEY[m.n][0])}</h3><p>${esc(JOURNEY[m.n][6])} Jelaskan alasan dan keterbatasan jawabanmu.</p><textarea id="essay-${m.n}" name="essay-${m.n}" data-note="e${m.n}" aria-label="Jawaban">${esc(S.notes['e'+m.n])}</textarea><details><summary>Petunjuk evaluasi diri</summary><p>${esc(JOURNEY[m.n][5])} Periksa apakah jawaban memuat alasan, bukti atau contoh yang relevan.</p></details></div>`).join('')}`;
+  if(!f){
+    $('#main').innerHTML=`<button class="btn" data-a="tab" data-v="practice">Pilihan latihan</button><h2 style="margin-top:16px">Latihan UTS · pemahaman dan argumentasi</h2><p>Tiga stimulus latihan mencakup konsep pertemuan 1–7. Kerjakan pilihan terlebih dahulu, lalu uraikan alasan dengan bahasamu sendiri.</p><div class="panel"><b>Komposisi yang disarankan:</b> pemahaman konsep 20% · penilaian bukti 20% · uraian terstruktur 25% · analisis kasus 35%.</div>${UTS_CASES.map((c,i)=>`<section><div class="panel"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>${c.qs.map((q,j)=>examObjective(q,i+1,j+1)).join('')}<div class="panel"><h4>${i+1}.3 Uraian terstruktur</h4><p>${esc(c.prompt)}</p><textarea data-note="uts_${i}" aria-label="Jawaban uraian stimulus ${i+1}">${esc(S.notes['uts_'+i])}</textarea><details><summary>Rubrik evaluasi diri</summary><p>${esc(c.hint)} Periksa empat unsur: ketepatan konsep, relevansi bukti, kelogisan alasan, dan kesadaran terhadap keterbatasan.</p></details></div></section>`).join('')}<button class="btn y" data-a="print">Cetak atau simpan PDF</button>`;
+    return;
+  }
+  $('#main').innerHTML=`<button class="btn" data-a="tab" data-v="practice">Pilihan latihan</button><h2 style="margin-top:16px">Latihan UAS · analisis kasus terpadu</h2><div class="panel"><p class="mut">Kasus transfer fiktif · Pertemuan 9–15</p><h3>Sistem Ventilasi Laboratorium</h3><p>Laboratorium komputer sering terasa panas dan pengap ketika digunakan banyak mahasiswa. Petugas saat ini menyalakan kipas secara manual, tetapi kondisi ruangan tidak selalu diperiksa. Kampus membutuhkan solusi yang mudah dirawat, tetap dapat digunakan ketika jaringan internet terganggu, dan tidak menyalakan kipas secara berlebihan.</p><p><b>Tugas:</b> rancang solusi sistem komputer yang sesuai kebutuhan. Kasus ini berbeda dari kebun pintar agar yang diuji adalah kemampuan transfer, bukan hafalan.</p></div><div class="panel"><b>Komposisi yang disarankan:</b> transfer konsep 15% · masalah dan kebutuhan 25% · model serta integrasi 25% · evaluasi dan argumentasi 35%.</div>${UAS_FIELDS.map((x,i)=>`<div class="panel"><h3>${i+1}. ${esc(x[0])}</h3><p>${esc(x[1])}</p><textarea data-note="uas_${i}" aria-label="${esc(x[0])}">${esc(S.notes['uas_'+i])}</textarea></div>`).join('')}<div class="panel"><h3>Rubrik evaluasi diri</h3><p>Periksa keterlacakan jawabanmu: <b>masalah → kebutuhan → model → integrasi → alternatif → perbandingan → pilihan → pengujian</b>. Jawaban kuat menggunakan konsep secara tepat, memberikan alasan, mengakui keterbatasan, dan tidak menganggap solusi paling otomatis selalu paling baik.</p><p class="mut">Pada ujian sebenarnya, kasus dan data dapat diganti oleh dosen. Jawaban uraian dinilai menggunakan rubrik, bukan otomatis oleh aplikasi.</p></div><button class="btn y" data-a="print">Cetak atau simpan PDF</button>`;
 }
 function vProject(){
   const F=['Masalah dan pengguna','Tujuan dan kebutuhan fungsional/nonfungsional','Data, asumsi dan bukti','Model input–process–output','Fungsi hardware dan software','Alternatif A: bantuan manusia','Alternatif B: otomatisasi','Kriteria, trade-off dan pilihan','Ontologi, epistemologi, aksiologi','Rencana pengujian','Masukan, perbaikan dan sumber'];
@@ -440,6 +565,7 @@ updateVisual=()=>{renderUpdateVisual();if(M[CI]?.n===1&&$('#vlresult')){const pi
 
 const A={
   audio:toggleSlideAudio,
+  examopt(b){const q=UTS_CASES[+b.dataset.c].qs[+b.dataset.q],ok=+b.dataset.j===q[2],p=b.closest('.panel');p.querySelectorAll('.opt').forEach(x=>x.disabled=true);b.classList.add(ok?'ok':'no');p.querySelector('.exam-feedback').innerHTML=(ok?'<b>Tepat.</b> ':'<b>Belum tepat.</b> ')+esc(q[3]);},
   slidego(b){const target=+b.dataset.k;if(target===K)return;K=target;slide(0)},
   labreset(){go('mod',CI);setTimeout(()=>$('#stage-2')?.scrollIntoView({behavior:RM?'auto':'smooth'}),0)},
   stage(b){const n=M[CI].n,s=+b.dataset.s;S.stage[n]=s;save();document.querySelectorAll('.stage-nav button').forEach(x=>x.classList.toggle('on',x===b));$('#stage-'+s)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},

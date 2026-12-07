@@ -1,6 +1,7 @@
 # Test Report Philosophy Quest V4.0
 
 Tanggal: 29 November 2026  
+Pembaruan pengujian: 7 Desember 2026  
 Lingkungan: Chrome aktual melalui DevTools, server lokal `127.0.0.1`, Node.js syntax checker.
 
 ## Ringkasan
@@ -9,10 +10,13 @@ Lingkungan: Chrome aktual melalui DevTools, server lokal `127.0.0.1`, Node.js sy
 |---|---|---|---|
 | Sintaks | Seluruh JavaScript inline diperiksa dengan `node --check` | Tidak ada syntax error | Lulus |
 | Modul | Membuka seluruh 14 modul | Semua modul dirender | Lulus |
-| Slide | Merender setiap slide pada setiap modul | 189 slide berhasil dirender | Lulus |
+| Slide | Merender setiap slide pada setiap modul | 98 slide berhasil dirender (14 modul × 7 slide) | Lulus |
 | Tahap | Memeriksa navigasi enam tahap per modul | Enam tombol tersedia pada semua modul | Lulus |
+| Cek pemahaman | Membuka cek cepat seluruh 14 modul | Setiap modul menampilkan 3 pilihan dengan tepat 1 jawaban benar | Lulus |
+| Pertemuan 3 | Memeriksa objek material/formal pada konsep, penerapan, rangkuman, cek cepat, dan audio | Istilah dijelaskan eksplisit; Slide 2, 6, dan 7 memakai audio revisi | Lulus |
+| Pertemuan 15 | Memeriksa orientasi bahasa, tindakan mahasiswa, naskah, dan audio | Tujuh slide berorientasi mahasiswa; tujuh audio Natural TTS–Achernar valid | Lulus |
 | Laboratorium | Merender dan memperbarui 14 laboratorium | Semua memiliki scene dan hasil dinamis | Lulus |
-| Ponsel | Viewport 375×812, seluruh modul | Tidak ditemukan overflow horizontal | Lulus |
+| Ponsel | Viewport 390×844, seluruh modul | Tidak ditemukan overflow horizontal | Lulus |
 | Reduced motion | Preferensi `reduce` | Animasi tambahan tidak dijalankan | Lulus |
 | Offline | Jaringan dibuat offline setelah dokumen dimuat | Materi, modul, laboratorium, UTS/UAS, dan CBL tetap berfungsi; font/animasi CDN menjadi fallback | Lulus dengan batasan |
 | Latihan | Membuka bank UTS dan UAS | Masing-masing 7 latihan esai tersedia | Lulus |
@@ -30,21 +34,21 @@ Lingkungan: Chrome aktual melalui DevTools, server lokal `127.0.0.1`, Node.js sy
 
 ## Pemeriksaan per modul
 
-| Pertemuan | Slide | Laboratorium | Enam tahap | Overflow 375 px |
+| Pertemuan | Slide | Laboratorium | Enam tahap | Overflow 390 px |
 |---:|---:|---|---|---|
-| 1 | 14 | Ada | Ada | Tidak |
-| 2 | 14 | Ada | Ada | Tidak |
-| 3 | 14 | Ada | Ada | Tidak |
-| 4 | 14 | Ada | Ada | Tidak |
-| 5 | 14 | Ada | Ada | Tidak |
-| 6 | 14 | Ada | Ada | Tidak |
-| 7 | 14 | Ada | Ada | Tidak |
-| 9 | 14 | Ada | Ada | Tidak |
-| 10 | 14 | Ada | Ada | Tidak |
-| 11 | 14 | Ada | Ada | Tidak |
-| 12 | 14 | Ada | Ada | Tidak |
-| 13 | 14 | Ada | Ada | Tidak |
-| 14 | 14 | Ada | Ada | Tidak |
+| 1 | 7 | Ada | Ada | Tidak |
+| 2 | 7 | Ada | Ada | Tidak |
+| 3 | 7 | Ada | Ada | Tidak |
+| 4 | 7 | Ada | Ada | Tidak |
+| 5 | 7 | Ada | Ada | Tidak |
+| 6 | 7 | Ada | Ada | Tidak |
+| 7 | 7 | Ada | Ada | Tidak |
+| 9 | 7 | Ada | Ada | Tidak |
+| 10 | 7 | Ada | Ada | Tidak |
+| 11 | 7 | Ada | Ada | Tidak |
+| 12 | 7 | Ada | Ada | Tidak |
+| 13 | 7 | Ada | Ada | Tidak |
+| 14 | 7 | Ada | Ada | Tidak |
 | 15 | 7 | Ada | Ada | Tidak |
 
 ## Temuan browser

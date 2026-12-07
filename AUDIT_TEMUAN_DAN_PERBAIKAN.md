@@ -1,10 +1,11 @@
 # Audit Temuan dan Perbaikan Philosophy Quest V4.0
 
-Tanggal audit: 29 November 2026
+Tanggal audit: 29 November 2026  
+Pembaruan verifikasi: 7 Desember 2026
 
 ## Ruang lingkup
 
-Audit mencakup 14 modul yang tersedia (pertemuan 1–7 dan 9–15), 189 slide, peta, materi, laboratorium, misi, cek pemahaman, latihan UTS/UAS, Studio CBL, penyimpanan lokal, ekspor/impor, serta tampilan responsif.
+Audit mencakup 14 modul yang tersedia (pertemuan 1–7 dan 9–15), 98 slide pembelajaran (masing-masing 7 slide), peta, materi, laboratorium, misi, cek pemahaman, latihan UTS/UAS, Studio CBL, penyimpanan lokal, ekspor/impor, audio penjelasan, serta tampilan responsif.
 
 RPS resmi tersedia sebagai `REVISI RPS GASAL 2026-2027 TEKNIK KOMPUTER (1).docx`. Tidak ada berkas PPT mandiri di workspace; sesuai konfirmasi pengguna, materi slide yang tertanam pada aplikasi dipakai sebagai baseline PPT. Tidak ada materi yang dikarang di luar kedua sumber tersebut. Kasus utama diverifikasi mengikuti pemetaan ATM, Wi-Fi, absensi, lampu otomatis, Kebun Pintar, dan proyek CBL.
 
@@ -18,6 +19,9 @@ RPS resmi tersedia sebagai `REVISI RPS GASAL 2026-2027 TEKNIK KOMPUTER (1).docx`
 | AKD-04 | 13 | Hasil berbasis anggaran saja belum menjadi matriks keputusan multikriteria | Trade-off alternatif tidak transparan | Menambahkan matriks biaya, keandalan, ketersediaan petugas, dan kemampuan perawatan | Parameter rendah mendukung A (92:41); kondisi kompleks mendukung B (59:100); rekomendasi dinyatakan tidak mutlak — lulus |
 | AKD-05 | 15 | Dua checkbox belum menguji evaluasi bukti dan tindak lanjut presentasi | Masukan dapat dianggap selesai tanpa revisi dan pengujian ulang | Menambahkan siklus pertanyaan, bukti, keterlacakan, revisi, dan uji ulang | Status siap hanya muncul saat bukti, keterlacakan, revisi, dan uji ulang lengkap; gagal/reset kembali belum lengkap — lulus |
 | UI-01 | Semua | Sudut bawah kiri kartu laboratorium masih membulat saat bar reset ditempelkan | Garis batas tampak terputus dan tombol reset terlihat tidak menyatu | Mengubah kedua sudut bawah kartu laboratorium menjadi siku agar tersambung dengan bar reset | Radius kartu `18px 18px 0 0` dan bar `0 0 14px 14px`; desktop serta 375 px tanpa overflow — lulus |
+| AKD-06 | 2–15 | Cek cepat hanya memiliki dua pilihan sehingga peluang menebak terlalu besar | Pemeriksaan pemahaman kurang mampu membedakan pemahaman dari tebakan | Menambahkan satu pengecoh konseptual yang relevan pada setiap pertemuan tanpa mengubah jawaban benar | Seluruh 14 modul menampilkan 3 pilihan, tepat 1 jawaban benar, dan tidak menimbulkan overflow pada 390 px — lulus |
+| AKD-07 | 3 | Materi ontologi belum menyebut dan membedakan objek material serta objek formal secara eksplisit | Salah satu pokok RPS Pertemuan 3 belum terlihat dan belum diperiksa langsung | Menambahkan definisi, penerapan pada sistem absensi, exit ticket, cek cepat, naskah audio, serta audio baru untuk Slide 2, 6, dan 7 | Tujuh slide dan tujuh WAV tetap lengkap; cek cepat memiliki 3 pilihan dengan tepat 1 jawaban benar — lulus |
+| AKD-08 | 15 | Beberapa slide masih berupa agenda, pengaturan kelas, dan rubrik dari sudut pandang dosen | Halaman kurang cocok untuk dipelajari kembali secara mandiri oleh mahasiswa | Mengubah tujuh slide menjadi target mahasiswa, alur presentasi, pengelolaan peran, cek mandiri, peer review, keputusan revisi, dan produk akhir; seluruh narasi serta audio diperbarui | Tidak ada lagi instruksi operasional khusus dosen; tujuh slide dan tujuh WAV valid serta tetap sesuai capaian RPS — lulus |
 
 ## Temuan dan tindakan
 

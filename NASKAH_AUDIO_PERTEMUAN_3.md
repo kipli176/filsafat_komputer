@@ -18,11 +18,11 @@ Catatan pengucapan: ontologi dibaca *on-to-lo-gi*.
 
 ---
 
-## Slide 2 — Apa Itu Ontologi?
+## Slide 2 — Ontologi: Objek Material dan Objek Formal
 
-Ontologi menjawab pertanyaan yang tampak sederhana tetapi dalam: apa yang sebenarnya ada, atau menjadi objek yang kita bicarakan? Dalam filsafat ilmu, ontologi menanyakan apa objek kajian suatu ilmu. Dalam ilmu komputer, jawabannya ternyata tidak sesederhana menyebut komputer sebagai benda. Ketika kita berbicara tentang sebuah sistem, kita tidak hanya berbicara tentang mesinnya. Kita juga berbicara tentang data, informasi, algoritma, program, dan proses komputasi yang ada di dalamnya.
+Ontologi menanyakan apa yang ada dan apa yang menjadi objek kajian suatu ilmu. Di sini kita perlu membedakan objek material dan objek formal. Objek material adalah hal yang dikaji. Dalam ilmu komputer, contohnya data, informasi, algoritma, program, perangkat keras, komputasi, dan sistem komputer. Objek formal adalah sudut pandang yang digunakan untuk mengkajinya. Pada pertemuan ini, kita melihat bagaimana data direpresentasikan dan diproses melalui algoritma, program, serta sistem komputasi. Jadi ingatlah: objek material menjawab apa yang dikaji, sedangkan objek formal menjawab dari sudut pandang apa objek itu dikaji.
 
-Perkiraan durasi: 40–50 detik.
+Perkiraan durasi: 50–60 detik.
 
 ---
 
@@ -52,17 +52,17 @@ Perkiraan durasi: 45–55 detik.
 
 ## Slide 6 — Penerapan: Sistem Absensi Berbasis Sensor
 
-Mari kita terapkan pada sebuah sistem absensi berbasis sensor. Sensor membaca identitas atau kondisi tertentu. Data hasil pembacaan dikirim ke sistem. Program menjalankan aturan untuk menentukan pencatatan. Perangkat menyimpan atau menampilkan hasilnya. Sekarang coba identifikasi di bagian mana data, informasi, algoritma, program, dan perangkat keras berada. Untuk membantu, gunakan panduan ini. Perangkat keras: perangkat apa yang bekerja? Data: apa yang dicatat atau dibaca? Informasi: makna apa yang diperoleh? Algoritma: aturan keputusan apa yang digunakan? Program: bagaimana aturan itu diwujudkan agar dapat dijalankan?
+Mari kita terapkan pada sistem absensi berbasis sensor. Sensor membaca identitas, program menjalankan aturan, lalu sistem menyimpan hasil kehadiran. Data identitas, informasi kehadiran, algoritma, program, sensor, dan keseluruhan sistem merupakan objek material karena semuanya menjadi hal yang dikaji. Lalu apa objek formalnya? Objek formalnya adalah sudut pandang kita ketika menelaah bagaimana unsur-unsur tersebut direpresentasikan, diproses, dan dihubungkan untuk menghasilkan informasi kehadiran. Sekarang pilih dua objek material, jelaskan sudut pandang formalnya, kemudian bedakan unsur abstrak dan fisiknya.
 
-Perkiraan durasi: 50–60 detik.
+Perkiraan durasi: 45–55 detik.
 
 ---
 
 ## Slide 7 — Rangkuman, Exit Ticket, dan Jembatan
 
-Mari kita simpulkan. Ontologi bertanya tentang apa yang menjadi objek kajian. Ilmu komputer ternyata tidak hanya membahas mesin fisik. Objek kajiannya mencakup data, informasi, algoritma, program, komputasi, dan sistem komputer. Objek yang abstrak dan objek yang fisik saling berhubungan dalam sistem yang nyata. Sekarang, buatlah satu exit ticket: sebutkan satu objek abstrak dan satu objek fisik pada sebuah sistem komputer, lalu jelaskan hubungan di antara keduanya. Pada pertemuan berikutnya, kita akan bertanya lebih lanjut: bagaimana kita memperoleh dan membenarkan pengetahuan tentang objek-objek itu? Sampai jumpa.
+Mari kita simpulkan. Ontologi bertanya tentang apa yang ada dan menjadi objek kajian. Objek material menjawab apa yang dikaji, sedangkan objek formal menjawab dari sudut pandang apa objek itu dikaji. Ilmu komputer mengkaji unsur abstrak dan fisik serta hubungan keduanya dalam proses komputasi. Untuk exit ticket, pilih satu sistem komputer. Sebutkan dua objek materialnya, jelaskan sudut pandang formalnya, lalu hubungkan satu unsur abstrak dengan satu unsur fisik. Pada pertemuan berikutnya kita akan bertanya: bagaimana kita memperoleh dan membenarkan pengetahuan tentang objek-objek itu?
 
-Perkiraan durasi: 50–60 detik.
+Perkiraan durasi: 45–55 detik.
 
 ---
 
